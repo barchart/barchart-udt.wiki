@@ -156,7 +156,7 @@ in form of nat scripts, with names such as ```maven-package.ant```
 study them and create your own;
 
 for example:
-* TODO
+* [maven-install.ant](https://github.com/barchart/barchart-udt/blob/master/barchart-udt-core/build/maven-install.ant)
 
 location of "development nar" native libs (example):
 ```
