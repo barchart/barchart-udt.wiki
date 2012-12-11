@@ -132,10 +132,11 @@ you will see that when eclipse detects change, the following steps are performed
 * Java Builder, provided by [JDT](http://www.eclipse.org/jdt/ ), runs incremental *javac*
 * [Eclipse_JNI_Build](https://github.com/barchart/barchart-udt/blob/master/barchart-udt-core/build/cdt/eclipse-builder.ant), provided by this project, runs incremental *javah*
 * CDT Builder, provided by [CDT](http://www.eclipse.org/cdt/), runs incremental *gcc*
-* [Eclipse_LIB_Copy](https://github.com/barchart/barchart-udt/blob/master/barchart-udt-core/build/cdt/eclipse-builder.ant), provided by this project, runs artifact *copy*)* Scanner Configuration Builder (provided by [CDT](http://www.eclipse.org/cdt/), runs cdt *parsers*)
+* [Eclipse_LIB_Copy](https://github.com/barchart/barchart-udt/blob/master/barchart-udt-core/build/cdt/eclipse-builder.ant), provided by this project, runs artifact *copy*
+* Scanner Configuration Builder, provided by [CDT](http://www.eclipse.org/cdt/), runs cdt *parsers*
 * Maven Project Builder, provided by [M2E](http://www.eclipse.org/m2e/), copies extra resources as defined in *pom.xml*
 
-location of "development cdt" native libs:
+location of produced "development cdt" native libs:
 ```
 ${project}/target/test-classes/
 ```
