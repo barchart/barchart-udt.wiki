@@ -10,8 +10,6 @@
 
 ## Java wrapper around native C++ UDT protocol implementation
 
-[[_TOC_]]
-
 ### TCP 
 
 TCP is [slow](http://barchart.github.com/barchart-udt/site/presentation-2009/img6.html). 
