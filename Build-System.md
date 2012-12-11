@@ -96,10 +96,10 @@ you must select your matching
 [build configuration]
 (http://wiki.eclipse.org/images/f/ff/New_cdtwsconfig_wsContextMenu.png)
 ```
-Project->Build Configurations->Set Active->cdt-{arch}-{os}-gpp
+Project -> Build Configurations -> Set Active -> cdt_{arch}-{os}-gpp
 ```
 
-there are 6 cdt configs in this project (for each arch and os):
+there are 6 cdt configs in this project (for each **arch** and **os**):
 * ```cdt_i386-Linux-gpp```
 * ```cdt_amd64-Linux-gpp```
 * ```cdt_i386-MacOSX-gpp```
@@ -126,8 +126,10 @@ every time you update/save your java / c++ code in eclipse the following will ha
 * console will show c++ build errors, if any;
 * double-click on the highlighted c++ console error will bring you back to the c++ source at the location of the error;
 
-to dispel the black magic of cdt build, take a look here: ```Project->Properties->Builders```;
- 
+to dispel the black magic of cdt build, take a look here: 
+```
+Project -> Properties -> Builders
+```
 you will see that when eclipse detects change, the following steps are performed:
 * Java Builder, provided by [JDT](http://www.eclipse.org/jdt/ ), runs incremental *javac*
 * [Eclipse_JNI_Build](https://github.com/barchart/barchart-udt/blob/master/barchart-udt-core/build/cdt/eclipse-builder.ant), provided by this project, runs incremental *javah*
