@@ -147,23 +147,19 @@ used for verification that maven-nar-plugin settings match to cdt settings;
 and that both cdt and nar produce identical libraries/artifacts;
 
 [current nar settings]
-(http://code.google.com/p/barchart-udt/source/browse/trunk/barchart-udt4-parent/barchart-udt4/aol.properties)
+(https://github.com/barchart/barchart-udt/blob/master/barchart-udt-core/aol.properties)
 
-there are numerous "maven launch configurations" provided for various maven-related tasks; study them and create your own;
+there are numerous "maven launch configurations" provided for various maven-related tasks,
+in form of nat scripts, with names such as ```maven-package.ant```
+study them and create your own;
 
 for example:
-* "barchart-udt4_nar_macosx-32.m2e" will produce "development nar" libraries;
-* "barchart-udt4_test-macosx-32.m2e" will run all unit tests;
+* TODO
 
-you must run appropriate version of m2e plugin in your eclipse;
-
-you must have appropriate version on maven installed in
-/opt/apache-maven-3.0.4
-
-alternatively, you do not have to have eclipse to run these builds; you can run these maven builds from command line;
-
-location of "development nar" native libs (example):<br>
-${project}/target/test-classes/barchart-udt4-1.0.3-SNAPSHOT-i386-Linux-gpp-jni/lib/i386-Linux-gpp/jni
+location of "development nar" native libs (example):
+```
+${project}/target/test-classes/barchart-udt-core-1.0.3-SNAPSHOT-i386-Linux-gpp-jni/lib/i386-Linux-gpp/jni
+```
 
 ### Production NAR
 
