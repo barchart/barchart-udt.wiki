@@ -7,8 +7,10 @@
     http://www.opensource.org/licenses/bsd-license.php
 
 -->
-{:toc}
+
 ## Java wrapper around native C++ UDT protocol implementation
+
+[[_TOC_]]
 
 ### TCP 
 
