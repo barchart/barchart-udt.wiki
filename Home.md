@@ -148,7 +148,7 @@ Unit Tests in the source will provide good starting points for your java code.
 
 ### Development Environment
 
-[Build System]
+[[Build System]]
 (https://github.com/barchart/barchart-udt/wiki/BuildSystem)
  * jdk 1.6.0_37
  * maven 3.0.4
