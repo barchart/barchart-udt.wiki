@@ -1,4 +1,4 @@
-{{{
+```
 #
 # A fatal error has been detected by the Java Runtime Environment:
 #
@@ -143,4 +143,4 @@ vm_info: Java HotSpot(TM) Client VM (14.0-b16) for windows-x86 JRE (1.6.0_14-b08
 time: Thu Sep 10 09:19:29 2009
 elapsed time: 0 seconds
 
-}}}
+```
