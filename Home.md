@@ -113,6 +113,7 @@ and
 You can find out current versions or download manually here: 
 [RELEASE]
 (https://oss.sonatype.org/content/repositories/releases/com/barchart/udt/)
+or
 [SNAPSHOT]
 (https://oss.sonatype.org/content/repositories/snapshots/com/barchart/udt/)
 
