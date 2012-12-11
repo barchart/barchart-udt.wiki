@@ -1,21 +1,19 @@
 
-## build system - for barchart-udt develpers only
-
-<wiki:toc />
-
 ### Introduction
 
 This project has 3 build systems:
-  * Development CDT
-  * Development NAR
-  * Production NAR
+* Development CDT
+* Development NAR
+* Production NAR
 
-each build system will produce artifacts with specific names and at specific locations which are arch and os dependent; barchart-udt native libarary loader will use the following search priority when looking for these artifacts:
-  * Production NAR
-  * Development CDT
-  * Development NAR
+each build system will produce artifacts with specific names 
+and at specific locations which are both arch and os dependent; 
 
-you may want to delete specific artifact and/or location to force your java tests run only against the native artifacts you are interested in at the moment;
+barchart-udt native libarary loader will use 
+the following search priority when looking for these artifacts:
+* Production NAR
+* Development CDT
+* Development NAR
 
 ## Pre-Requisits
 
@@ -23,9 +21,12 @@ you may want to delete specific artifact and/or location to force your java test
 
 use 64 bit os;
 
-use [multi-libs](https://help.ubuntu.com/community/InstallingCompilers);
-
+use 
+[multi-libs]
+(https://help.ubuntu.com/community/InstallingCompilers);
+```
 sudo apt-get install gcc build-essential libc6-dev ia32-libs g++-multilib  libc6-dev-i386
+```
 
 
 ### MacOSX 10.6.5
@@ -42,23 +43,29 @@ use 64 bit os;
 
 use [tdm-gcc](http://tdm-gcc.tdragon.net/) with install in c:\mingw32 & c:\mingw64;
 
-use eclipse 
+use
 [launch script]
-(http://code.google.com/p/barchart-udt/source/browse/trunk/barchart-udt4-parent/barchart-udt4/build/hudson/slave-job-windows-gpp.cmd) 
-to set PATH for mingw32 or mingw64;
+(https://github.com/barchart/barchart-udt/blob/master/barchart-udt-core/build/jenkins/slave-job-windows-gpp.cmd)
+to set PATH for mingw32 or mingw64 before invocation of eclipse
+;
 
 ### JDK 1.6
+
 install both 32 and 64 bit java in separate folders;
 
 do not include either java on the path;
 
-macosx java comes as "bundle"; regardles of what (32/64 java) is active on your system by default you must explicitly provide -d32 / -d64 for all java invocations for this project;
+macosx java comes as "bundle"; 
+regardles of what (32/64 java) is active on your system by default 
+you must explicitly provide **-d32** / **-d64** for all java invocations for this project;
 
 ### Eclipse 3.7
 
-use [eclipse pulse](http://www.poweredbypulse.com/)
+use 
+[eclipse pulse]
+(http://www.poweredbypulse.com/)
 
-ask for current barchart-udt pulse-eclipse profile to be shared for you;
+ask for current barchart-udt eclipse-pulse profile to be shared for you;
 
 setup both 32 and 64 bit jre in your eclipse under the names "java32" and "java64"; 
 macosx needs -d32 or -d64 options;
@@ -73,37 +80,39 @@ eclipse itself must run on top of JDK, not JRE;
 
 ### Development CDT
 
-used for interactive development of both java and c++ code inside eclipse; 
-allows to handle only single target os at a time; 
+used for interactive development of both java and c++ code inside eclipse;
+allows to handle only single target os at a time;
 allows to test both 32/64 bits builds on the same os;
 
-you must have eclipse cdt installed in your eclipse 
-before you will be able to see cdt project configuration settings; 
+you must have eclipse cdt installed in your eclipse
+before you will be able to see cdt project configuration settings;
 
-you must also activate 
+you must also activate
 [eclipse cdt perspective]
 (http://www.ibm.com/developerworks/opensource/library/os-eclipse-stlcdt/fig08.jpg)
 ;
 
-you must select your matching 
+you must select your matching
 [build configuration]
 (http://wiki.eclipse.org/images/f/ff/New_cdtwsconfig_wsContextMenu.png)
+```
 Project->Build Configurations->Set Active->cdt-{arch}-{os}-gpp
+```
 
 there are 6 cdt configs in this project (for each arch and os):
-* cdt_i386-Linux-gpp
-* cdt_amd64-Linux-gpp
-* cdt_i386-MacOSX-gpp
-* cdt_x86_64-MacOSX-gpp
-* cdt_x86-Windows-gpp
-* cdt_amd64-Windows-gpp
+* ```cdt_i386-Linux-gpp```
+* ```cdt_amd64-Linux-gpp```
+* ```cdt_i386-MacOSX-gpp```
+* ```cdt_x86_64-MacOSX-gpp```
+* ```cdt_x86-Windows-gpp```
+* ```cdt_amd64-Windows-gpp```
 
 when cdt makes a build, you will see that a resource folder appears in you project 
-with the same name as configuraton name; 
-if you want cdt to re-build given configuration w/o "project clean" - just delete the resource folder; 
+with the same name as configuraton name;
+if you want cdt to re-build given configuration w/o "project clean" - just delete the resource folder;
 this folder is not part of source repository;
 
-you must select active build configuration 
+you must select active build configuration
 that matches your platform arch and current java bitness (32 vs 64);
 
 you must have 2 named java jre defined in your eclipse: "java32" and "java64" 
@@ -117,27 +126,23 @@ every time you update/save your java / c++ code in eclipse the following will ha
 * console will show c++ build errors, if any;
 * double-click on the highlighted c++ console error will bring you back to the c++ source at the location of the error;
 
-to disspell the black magic of cdt build, take a look here:
-```Project->Properties->Builders```;
+to dispel the black magic of cdt build, take a look here: ```Project->Properties->Builders```;
  
-you will see, that when eclipse detects change, the following steps are performed:
-* Java Builder (provided by [http://www.eclipse.org/jdt/ JDT], runs incremental *javac*)
-* [Eclipse_JNI_Build]
-(http://code.google.com/p/barchart-udt/source/browse/trunk/barchart-udt4-parent/barchart-udt4/build/script/eclipse-builder.ant)
-(provided by this project, runs incremental *javah*)
-* CDT Builder (provided by CDT, runs incremental *gcc*)
-* [Eclipse_LIB_Copy]
-(http://code.google.com/p/barchart-udt/source/browse/trunk/barchart-udt4-parent/barchart-udt4/build/script/eclipse-builder.ant)
-(provided by this project, runs artifact *copy*)
-* Scanner Configuration Builder (provided by [CDT](http://www.eclipse.org/cdt/), runs cdt *parsers*)
-* Maven Project Builder (provided by [M2E](http://www.eclipse.org/m2e/ ), copies extra resources as defined in *pom.xml*)
+you will see that when eclipse detects change, the following steps are performed:
+* Java Builder, provided by [JDT](http://www.eclipse.org/jdt/ ), runs incremental *javac*
+* [Eclipse_JNI_Build](https://github.com/barchart/barchart-udt/blob/master/barchart-udt-core/build/cdt/eclipse-builder.ant), provided by this project, runs incremental *javah*
+* CDT Builder, provided by [CDT](http://www.eclipse.org/cdt/), runs incremental *gcc*
+* [Eclipse_LIB_Copy](https://github.com/barchart/barchart-udt/blob/master/barchart-udt-core/build/cdt/eclipse-builder.ant), provided by this project, runs artifact *copy*)* Scanner Configuration Builder (provided by [CDT](http://www.eclipse.org/cdt/), runs cdt *parsers*)
+* Maven Project Builder, provided by [M2E](http://www.eclipse.org/m2e/), copies extra resources as defined in *pom.xml*
 
-location of "development cdt" native libs:<br>
+location of "development cdt" native libs:
+```
 ${project}/target/test-classes/
+```
 
 ### Development NAR
 
-used for verification that maven-nar-plugin settings match to cdt settings; 
+used for verification that maven-nar-plugin settings match to cdt settings;
 and that both cdt and nar produce identical libraries/artifacts;
 
 [current nar settings]
@@ -163,7 +168,7 @@ ${project}/target/test-classes/barchart-udt4-1.0.3-SNAPSHOT-i386-Linux-gpp-jni/l
 
 used for multi-platform jenkins auto build with maven-nar-plugin;
 
-the process involves brining up all target platforms (hudson slaves in vm), 
+the process involves brining up all target platforms (jenkins slaves in vm), 
 building libraries, running unit tests, 
 running integration tests, 
-and uploading jars and nars to the snapshot repo;
+and uploading jars and nars to the snapshot repo, and more;
