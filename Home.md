@@ -126,16 +126,11 @@ Barchart-UDT is currently used on:
 
 * Oracle JDK: 6;
   
-|| Platform || x86/i386 || x86-64/amd64 ||
-|| Linux    ||     YES  ||     YES      ||
-|| Mac OS X ||     YES  ||     YES      ||
-|| Windows  ||     YES  ||     YES      ||
-
-
-First Header | Second Header
------------- | -------------
-Content Cell | Content Cell
-Content Cell | Content Cell
+Platform | x86/i386 | x86-64/amd64 |
+---------|----------|--------------|
+Linux    |     YES  |     YES      |
+Mac OS X |     YES  |     YES      |
+Windows  |     YES  |     YES      |
 
 ### Documentation
 
