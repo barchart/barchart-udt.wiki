@@ -104,10 +104,10 @@ please provide the following **repository** and **dependency** definitions in yo
 ```
 Here is an dependency
 [example pom.xml]
-(https://github.com/barchart/barchart-udt/tree/master/barchart-udt-example/pom.xml)
+(https://github.com/barchart/barchart-udt/tree/master/barchart-udt-demo/pom.xml)
 and
 [example project]
-(https://github.com/barchart/barchart-udt/tree/master/barchart-udt-example)
+(https://github.com/barchart/barchart-udt/tree/master/barchart-udt-demo)
 .
 
 You can find out current versions or download manually here: 
