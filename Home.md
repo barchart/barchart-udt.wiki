@@ -1,4 +1,3 @@
-
 ## Java wrapper around native C++ UDT protocol implementation
 
 ### TCP 
@@ -7,7 +6,6 @@ TCP is
 [slow]
 (http://barchart.github.com/barchart-udt/main/presentation-2009/img6.html)
 .
- 
 UDT is 
 [fast]
 (http://barchart.github.com/barchart-udt/main/presentation-2009/img9.html)
