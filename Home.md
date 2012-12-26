@@ -1,16 +1,14 @@
-
 ## Java wrapper around native C++ UDT protocol implementation
 
 ### TCP 
 
 TCP is 
 [slow]
-(http://barchart.github.com/barchart-udt/site/presentation-2009/img6.html)
+(http://barchart.github.com/barchart-udt/main/presentation-2009/img6.html)
 .
- 
 UDT is 
 [fast]
-(http://barchart.github.com/barchart-udt/site/presentation-2009/img9.html)
+(http://barchart.github.com/barchart-udt/main/presentation-2009/img9.html)
 .
 
 ### UDT
@@ -104,10 +102,10 @@ please provide the following **repository** and **dependency** definitions in yo
 ```
 Here is an dependency
 [example pom.xml]
-(https://github.com/barchart/barchart-udt/tree/master/barchart-udt-example/pom.xml)
+(https://github.com/barchart/barchart-udt/tree/master/barchart-udt-demo/pom.xml)
 and
 [example project]
-(https://github.com/barchart/barchart-udt/tree/master/barchart-udt-example)
+(https://github.com/barchart/barchart-udt/tree/master/barchart-udt-demo)
 .
 
 You can find out current versions or download manually here: 
@@ -135,7 +133,7 @@ Windows  |     YES  |     YES      |
 
 Watch 
 [presentation]
-(http://barchart.github.com/barchart-udt/site/presentation-2009/img0.html)
+(http://barchart.github.com/barchart-udt/main/presentation-2009/img0.html)
 study 
 [javadoc]
 (http://barchart.github.com/barchart-udt/site/barchart-udt-core/apidocs/index.html)
