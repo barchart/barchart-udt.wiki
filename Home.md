@@ -121,13 +121,13 @@ Please make sure you update **barchart-udt-bundle** artifact version in your pom
 
 Barchart-UDT is currently used on:
 
-* Oracle JDK: 6;
+* Oracle JDK: 6, 7;
   
-Platform | x86/i386 | x86-64/amd64 |
----------|----------|--------------|
-Linux    |     YES  |     YES      |
-Mac OS X |     YES  |     YES      |
-Windows  |     YES  |     YES      |
+Platform |  ARM  | x86/i386 | x86-64/amd64 |
+---------|-------|----------|--------------|
+Linux    |  ???  |     YES  |     YES      |
+Mac OS X |       |     YES  |     YES      |
+Windows  |       |     YES  |     YES      |
 
 ### Documentation
 
