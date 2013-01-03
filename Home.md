@@ -68,7 +68,6 @@ Barchart-UDT **RELEASE** is available in
 		<artifactId>barchart-udt-bundle</artifactId>
 		<version>X.Y.Z</version>
 		<type>jar</type>
-		<scope>compile</scope>
 	</dependency>
 </dependencies>
 ```
@@ -78,12 +77,13 @@ please provide the following **repository** and **dependency** definitions in yo
 
 ```
 <repositories>
+	<!-- location of artifacts before they are published to maven central -->
 	<repository>
-		<id>sonatype-nexus-snapshots</id>
-		<name>sonatype-snapshots</name>
-		<url>https://oss.sonatype.org/content/repositories/snapshots</url>
+		<id>sonatype-public</id>
+		<name>sonatype-public</name>
+		<url>http://oss.sonatype.org/content/groups/public/</url>
 		<releases>
-			<enabled>false</enabled>
+			<enabled>true</enabled>
 		</releases>
 		<snapshots>
 			<enabled>true</enabled>
@@ -96,7 +96,6 @@ please provide the following **repository** and **dependency** definitions in yo
 		<artifactId>barchart-udt-bundle</artifactId>
 		<version>X.Y.Z-SNAPSHOT</version>
 		<type>jar</type>
-		<scope>compile</scope>
 	</dependency>
 </dependencies>
 ```
@@ -123,11 +122,12 @@ Barchart-UDT is currently used on:
 
 * Oracle JDK: 6, 7;
   
-Platform |  ARM  | x86/i386 | x86-64/amd64 |
----------|-------|----------|--------------|
-Linux    |  ???  |     YES  |     YES      |
-Mac OS X |       |     YES  |     YES      |
-Windows  |       |     YES  |     YES      |
+| ARCH/OS      |  Linux  | Mac OSX | Windows | 
+|--------------|---------|---------|---------|
+| arm-android  |   ???   |         |         |
+| arm-rpi      |   +++   |         |         |
+| x86/i386     |   YES   |   YES   |   YES   |
+| x86-64/amd64 |   YES   |   YES   |   YES   |
 
 ### Documentation
 
