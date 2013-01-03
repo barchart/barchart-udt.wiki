@@ -67,7 +67,6 @@ Barchart-UDT **RELEASE** is available in
 		<groupId>com.barchart.udt</groupId>
 		<artifactId>barchart-udt-bundle</artifactId>
 		<version>X.Y.Z</version>
-		<type>jar</type>
 	</dependency>
 </dependencies>
 ```
@@ -95,7 +94,6 @@ please provide the following **repository** and **dependency** definitions in yo
 		<groupId>com.barchart.udt</groupId>
 		<artifactId>barchart-udt-bundle</artifactId>
 		<version>X.Y.Z-SNAPSHOT</version>
-		<type>jar</type>
 	</dependency>
 </dependencies>
 ```
