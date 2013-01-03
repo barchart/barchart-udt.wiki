@@ -2,22 +2,22 @@
 ### Introduction
 
 This project has 3 build systems:
-* Development CDT
-* Development NAR
-* Production NAR
+* Release NAR
+* Staging NAR
+* Testing CDT
 
 each build system will produce artifacts with specific names 
 and at specific locations which are both arch and os dependent; 
 
-barchart-udt native libarary loader will use 
+barchart-udt native library loader will use 
 the following search priority when looking for these artifacts:
-* Production NAR
-* Development CDT
-* Development NAR
+* Release NAR
+* Staging NAR
+* Testing CDT
 
 ## Pre-Requisits
 
-### Ubuntu 10.10
+### Ubuntu 10.04
 
 use 64 bit os;
 
@@ -74,21 +74,21 @@ eclipse itself must run on top of JDK, not JRE;
 
 ### Tutorials
 
-[intro for cdt](http://www.ibm.com/developerworks/opensource/library/os-eclipse-stlcdt/)
+[intro for CDT](http://www.ibm.com/developerworks/opensource/library/os-eclipse-stlcdt/)
 
-[intro for jni](http://www.cs.umanitoba.ca/~eclipse/8-JNI.pdf)
+[intro for JNI](http://www.cs.umanitoba.ca/~eclipse/8-JNI.pdf)
 
-### Development CDT
+### Testing CDT
 
 used for interactive development of both java and c++ code inside eclipse;
 allows to handle only single target os at a time;
 allows to test both 32/64 bits builds on the same os;
 
-you must have eclipse cdt installed in your eclipse
-before you will be able to see cdt project configuration settings;
+you must have eclipse CDT installed in your eclipse
+before you will be able to see CDT project configuration settings;
 
 you must also activate
-[eclipse cdt perspective]
+[eclipse CDT perspective]
 (http://www.ibm.com/developerworks/opensource/library/os-eclipse-stlcdt/fig08.jpg)
 ;
 
@@ -99,7 +99,7 @@ you must select your matching
 Project -> Build Configurations -> Set Active -> cdt_{arch}-{os}-gpp
 ```
 
-there are 6 cdt configs in this project (for each **arch** and **os**):
+there are 6 CDT configs in this project (for each **arch** and **os**):
 * ```cdt_i386-Linux-gpp```
 * ```cdt_amd64-Linux-gpp```
 * ```cdt_i386-MacOSX-gpp```
@@ -107,9 +107,9 @@ there are 6 cdt configs in this project (for each **arch** and **os**):
 * ```cdt_x86-Windows-gpp```
 * ```cdt_amd64-Windows-gpp```
 
-when cdt makes a build, you will see that a resource folder appears in you project 
+when CDT makes a build, you will see that a resource folder appears in you project 
 with the same name as configuraton name;
-if you want cdt to re-build given configuration w/o "project clean" - just delete the resource folder;
+if you want CDT to re-build given configuration w/o "project clean" - just delete the resource folder;
 this folder is not part of source repository;
 
 you must select active build configuration
@@ -126,7 +126,7 @@ every time you update/save your java / c++ code in eclipse the following will ha
 * console will show c++ build errors, if any;
 * double-click on the highlighted c++ console error will bring you back to the c++ source at the location of the error;
 
-to dispel the black magic of cdt build, take a look here: 
+to dispel the black magic of CDT build, take a look here: 
 ```
 Project -> Properties -> Builders
 ```
@@ -138,15 +138,15 @@ you will see that when eclipse detects change, the following steps are performed
 * Scanner Configuration Builder, provided by [CDT](http://www.eclipse.org/cdt/), runs cdt *parsers*
 * Maven Project Builder, provided by [M2E](http://www.eclipse.org/m2e/), copies extra resources as defined in *pom.xml*
 
-location of produced "development cdt" native libs:
+location of produced "Testing CDT" native libs (example):
 ```
-${project}/target/test-classes/
+${project}/target/test-classes/libbarchart-udt-core-i386-Linux-gpp.so
 ```
 
-### Development NAR
+### Staging NAR
 
-used for verification that maven-nar-plugin settings match to cdt settings;
-and that both cdt and nar produce identical libraries/artifacts;
+used for verification that maven-nar-plugin settings match to CDT settings;
+and that both CDT and NAR produce identical libraries/artifacts - while still in IDE;
 
 [current nar settings]
 (https://github.com/barchart/barchart-udt/blob/master/barchart-udt-core/aol.properties)
@@ -158,16 +158,21 @@ study them and create your own;
 for example:
 * [maven-install.ant](https://github.com/barchart/barchart-udt/blob/master/barchart-udt-core/build/maven-install.ant)
 
-location of "development nar" native libs (example):
+location of "Staging NAR" native libs (example):
 ```
-${project}/target/test-classes/barchart-udt-core-1.0.3-SNAPSHOT-i386-Linux-gpp-jni/lib/i386-Linux-gpp/jni
+${project}/target/test-classes/barchart-udt-core-X.Y.Z-SNAPSHOT-i386-Linux-gpp-jni/lib/i386-Linux-gpp/jni
 ```
 
-### Production NAR
+### Release NAR
 
-used for multi-platform jenkins auto build with maven-nar-plugin;
+used for multi-arch-os jenkins auto build with maven-nar-plugin;
 
 the process involves brining up all target platforms (jenkins slaves in vm), 
 building libraries, running unit tests, 
 running integration tests, 
-and uploading jars and nars to the snapshot repo, and more;
+uploading jars and nars to the release/snapshot repo, etc;
+
+location of "Release NAR" native libs inside final jar (example):
+```
+/lib/i386-Linux-gpp/jni/libbarchart-udt-core-X.Y.Z-SNAPSHOT.so
+```
