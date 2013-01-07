@@ -1,7 +1,13 @@
 
+### 2.2.0
+
+* official [netty](https://github.com/netty/netty/pull/867) [integration](https://github.com/barchart/barchart-udt/issues/7)
+* caliper/metrics [benchmarks](https://github.com/barchart/netty-udt/tree/master/transport-udt/src/test/java/io/netty/transport/udt/bench)
+* implement [arm support](https://github.com/barchart/barchart-udt/issues/2)
+
 ### 2.1.0
 
-* implement udt ccc
+* implement [udt ccc](https://github.com/barchart/barchart-udt/pull/9)
 * update udt c++ to udt v 4.10
 * initial netty v 4 integration 
 * migrate jdk selector to udt epoll
