@@ -1,3 +1,10 @@
+### 2.2.2
+
+* fix [java 6/36 7/13 field access](https://github.com/barchart/barchart-udt/issues/35) 
+
+### 2.2.1
+
+* fix [socket defaults](https://github.com/barchart/barchart-udt/pull/32)
 
 ### 2.2.0
 
