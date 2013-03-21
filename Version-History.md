@@ -1,3 +1,7 @@
+### 2.2.5
+
+* [milestone 1](https://github.com/barchart/barchart-udt/issues?milestone=1&page=1&state=closed)
+
 ### 2.2.2
 
 * fix [java 6/39 7/13 field access](https://github.com/barchart/barchart-udt/issues/35) 
