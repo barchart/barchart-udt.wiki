@@ -1,3 +1,7 @@
+### 2.2.6
+
+* [milestone 2](https://github.com/barchart/barchart-udt/issues?milestone=2&page=1&state=closed)
+
 ### 2.2.5
 
 * [milestone 1](https://github.com/barchart/barchart-udt/issues?milestone=1&page=1&state=closed)
