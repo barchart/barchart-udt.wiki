@@ -1,3 +1,8 @@
+### 2.3.1-SNAPSHOT
+
+* Includes upgrade to JDK 1.7 and fix for unsigned byte.
+* The SNAPSHOT is at: https://oss.sonatype.org/content/repositories/snapshots/com/barchart/udt/barchart-udt-core
+
 ### 2.3.0
 
 * [milestone 3](https://github.com/barchart/barchart-udt/issues?milestone=3&page=1&state=closed)
